@@ -1,0 +1,38 @@
+{
+  "source": {
+    "provider": "Open-Meteo",
+    "url": "https://open-meteo.com/en/docs/historical-weather-api",
+    "license": "CC BY 4.0",
+    "file": "open-meteo-7.28S112.79E10m.csv",
+    "sha256": "bdb4efaaf8d93c37d5fb62659a2b4c17fe8d66f472fecf4f0fb6696ff7cbfdc3",
+    "model": null,
+    "model_status": "CSV tidak menyertakan model atau parameter permintaan asli.",
+    "location": {
+      "latitude": -7.2759223,
+      "longitude": 112.785774,
+      "elevation": 10.0,
+      "utc_offset_seconds": 25200,
+      "timezone": "Asia/Jakarta",
+      "timezone_abbreviation": "GMT+7"
+    },
+    "period": {
+      "start": "2021-01-01",
+      "end": "2025-12-31"
+    },
+    "rainy_day_threshold_mm": 1.0
+  },
+  "daily_rows": 1826,
+  "hourly_rows": 43824,
+  "removed_rows": 0,
+  "checks": {
+    "complete_expected_timestamps": true,
+    "duplicate_timestamps": 0,
+    "missing_measurements": 0,
+    "invalid_measurements": 0
+  },
+  "comparison_daily_vs_hourly": {
+    "max_abs_temperature_mean_difference_c": 0.075,
+    "max_abs_precipitation_minus_rain_difference_mm": 0.0,
+    "days_with_precipitation_minus_rain_difference_over_0_01_mm": 0
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "period": {
+    "start": "2021-01-01",
+    "end": "2025-12-31"
+  },
+  "rainy_day_threshold_mm": 1.0,
+  "overall": {
+    "days": 1826,
+    "temperature_mean_c": 27.6169,
+    "precipitation_total_mm": 10199.2,
+    "rainy_days": 1035,
+    "rainy_days_percent": 56.6813
+  },
+  "daily_distribution": {
+    "temperature_mean_c": {
+      "min": 24.7,
+      "q1": 26.9,
+      "median": 27.6,
+      "mean": 27.6169,
+      "q3": 28.3,
+      "max": 31.0,
+      "sample_standard_deviation": 1.0606
+    },
+    "precipitation_mm": {
+      "min": 0.0,
+      "q1": 0.0,
+      "median": 1.8,
+      "mean": 5.5855,
+      "q3": 8.9,
+      "max": 59.7,
+      "sample_standard_deviation": 7.748
+    }
+  },
+  "daily_temperature_rain_pearson_r": -0.5878,
+  "days_with_any_precipitation": 1319,
+  "wettest_day": {
+    "time": "2022-11-24",
+    "precipitation_mm": 59.7
+  },
+  "wettest_month": {
+    "month": "2024-12",
+    "days": 31,
+    "temperature_mean_c": 27.0419,
+    "precipitation_total_mm": 426.0,
+    "rainy_days": 31,
+    "rainy_days_percent": 100.0
+  },
+  "driest_month": {
+    "month": "2023-09",
+    "days": 30,
+    "temperature_mean_c": 27.9367,
+    "precipitation_total_mm": 0.1,
+    "rainy_days": 0,
+    "rainy_days_percent": 0.0
+  },
+  "warmest_month": {
+    "month": "2024-10",
+    "days": 31,
+    "temperature_mean_c": 29.6968,
+    "precipitation_total_mm": 19.5,
+    "rainy_days": 5,
+    "rainy_days_percent": 16.129
+  },
+  "coolest_month": {
+    "month": "2023-02",
+    "days": 28,
+    "temperature_mean_c": 26.1214,
+    "precipitation_total_mm": 362.1,
+    "rainy_days": 28,
+    "rainy_days_percent": 100.0
+  },
+  "wettest_year": {
+    "year": "2022",
+    "days": 365,
+    "temperature_mean_c": 27.1811,
+    "precipitation_total_mm": 2415.7,
+    "rainy_days": 242,
+    "rainy_days_percent": 66.3014
+  },
+  "driest_year": {
+    "year": "2023",
+    "days": 365,
+    "temperature_mean_c": 27.7364,
+    "precipitation_total_mm": 1479.0,
+    "rainy_days": 163,
+    "rainy_days_percent": 44.6575
+  },
+  "wettest_calendar_month": {
+    "calendar_month": "02",
+    "days": 141,
+    "temperature_mean_c": 26.4631,
+    "precipitation_total_mm": 1734.0,
+    "rainy_days": 139,
+    "rainy_days_percent": 98.5816,
+    "years": 5,
+    "mean_monthly_precipitation_mm": 346.8
+  },
+  "driest_calendar_month": {
+    "calendar_month": "08",
+    "days": 155,
+    "temperature_mean_c": 27.8303,
+    "precipitation_total_mm": 85.8,
+    "rainy_days": 12,
+    "rainy_days_percent": 7.7419,
+    "years": 5,
+    "mean_monthly_precipitation_mm": 17.16
+  }
+}

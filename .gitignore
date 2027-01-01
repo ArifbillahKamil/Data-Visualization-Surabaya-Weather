@@ -1,0 +1,4 @@
+.work/
+.vercel/
+__pycache__/
+.env*
