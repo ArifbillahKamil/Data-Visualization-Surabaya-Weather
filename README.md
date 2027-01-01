@@ -16,6 +16,8 @@ Dashboard satu halaman untuk mengeksplorasi pola suhu dan curah hujan Kota Surab
 
 Filter tahun dan bulan memperbarui KPI, grafik dan tabel angka. Tooltip menampilkan nilai grafik. Grafik memakai animasi Chart.js dan kartu KPI memakai count-up, dengan dukungan preferensi pengurangan gerakan dari perangkat. Tata letak menyesuaikan layar ponsel dan desktop.
 
+Bagian **Insight periode** menjelaskan pola curah hujan, frekuensi hari hujan, dan perbedaan suhu antara hari hujan dan hari di bawah ambang 1 mm. Narasi mengikuti filter. Saat satu bulan dan tahun dipilih, curah hujannya dibandingkan dengan rata-rata bulan yang sama di tahun lain dalam dataset.
+
 Referensi tampilan: [Snow Dashboard UI Kit dari ByeWind](https://www.figma.com/community/file/1210542873091115123).
 
 ## Sumber Data

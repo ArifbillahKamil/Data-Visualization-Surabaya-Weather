@@ -19,6 +19,7 @@
     </a>
     <nav aria-label="Navigasi dashboard">
       <a href="#ringkasan"><span aria-hidden="true">◫</span> Ringkasan</a>
+      <a href="#insight"><span aria-hidden="true">✧</span> Insight</a>
       <a href="#visualisasi"><span aria-hidden="true">↗</span> Visualisasi</a>
       <a href="#metodologi"><span aria-hidden="true">◎</span> Metodologi</a>
     </nav>
@@ -64,6 +65,24 @@
           </article>
         </div>
 
+        <section id="insight" class="period-insights" aria-labelledby="period-insights-title" hidden>
+          <div class="section-heading"><h2 id="period-insights-title">Insight periode</h2></div>
+          <div class="period-insight-grid">
+            <article class="period-insight insight-rain">
+              <h3 id="insight-pattern-title"></h3>
+              <p id="insight-pattern-text"></p>
+            </article>
+            <article class="period-insight insight-frequency">
+              <h3 id="insight-frequency-title"></h3>
+              <p id="insight-frequency-text"></p>
+            </article>
+            <article class="period-insight insight-temperature">
+              <h3 id="insight-temperature-title"></h3>
+              <p id="insight-temperature-text"></p>
+            </article>
+          </div>
+        </section>
+
         <section id="visualisasi" class="visualizations" aria-labelledby="visualization-title">
           <div class="section-heading"><h2 id="visualization-title">Visualisasi cuaca</h2></div>
           <div class="chart-grid">
@@ -102,6 +121,7 @@
           <h2>Sumber &amp; metodologi</h2>
           <p>Data historis dari <a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noopener">Open-Meteo Historical Weather API</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Cakupan satu titik representatif di Surabaya dalam waktu setempat (WIB). Model spesifik belum terverifikasi karena parameter permintaan asli tidak tercantum pada CSV.</p>
           <p>Rerata suhu dihitung dari suhu rata-rata harian pada ketinggian 2 m. Curah hujan dijumlahkan dari variabel <code>precipitation_sum</code>. Ambang hari hujan 1 mm adalah definisi operasional proyek. Nilai <em>r</em> menunjukkan korelasi Pearson untuk pasangan data harian yang terpilih.</p>
+          <p>Insight merangkum pola historis di titik pengamatan. Perbandingan suhu dan curah hujan bersifat deskriptif.</p>
         </footer>
       </main>
       <aside class="insights" aria-labelledby="insights-title">

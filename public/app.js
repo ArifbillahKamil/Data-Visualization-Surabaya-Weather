@@ -6,8 +6,9 @@ const numberFormatters = [0, 1, 2].map((digits) => new Intl.NumberFormat("id-ID"
 }));
 const format = (value, digits = 0) => numberFormatters[digits].format(value);
 const axisFormat = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 2 });
-const shortMonth = (key) => `${monthNames[Number(key.slice(5, 7)) - 1].slice(0, 3)} '${key.slice(2, 4)}`;
-const fullMonth = (key) => `${monthNames[Number(key.slice(5, 7)) - 1]} ${key.slice(0, 4)}`;
+const monthName = (month) => monthNames[Number(month) - 1];
+const shortMonth = (key) => `${monthName(key.slice(5, 7)).slice(0, 3)} '${key.slice(2, 4)}`;
+const fullMonth = (key) => `${monthName(key.slice(5, 7))} ${key.slice(0, 4)}`;
 const fullDate = (key) => `${Number(key.slice(8, 10))} ${fullMonth(key)}`;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const color = {
@@ -49,6 +50,80 @@ function pearson(rows) {
     sumXY += x * y;
   }
   return sumXX && sumYY ? sumXY / Math.sqrt(sumXX * sumYY) : null;
+}
+
+function rainPattern({ year, month, rows, annual, wettest, rainTotal }) {
+  if (year && month) {
+    const peers = annual.filter((entry) => entry.key !== year);
+    const peerMean = peers.reduce((sum, entry) => sum + entry.rain, 0) / peers.length;
+    const sameAtDisplayPrecision = format(rainTotal, 1) === format(peerMean, 1);
+    const comparison = sameAtDisplayPrecision ? "setara dengan" : rainTotal > peerMean ? "di atas" : "di bawah";
+    return [
+      `${fullMonth(wettest.key)} ${comparison} rata-rata`,
+      `Curah hujan mencapai ${format(rainTotal, 1)} mm. Rata-rata ${monthName(month)} di ${format(peers.length)} tahun lain adalah ${format(peerMean, 1)} mm.`,
+    ];
+  }
+  if (year) {
+    if (rainTotal === 0) return [`Tanpa curah hujan pada ${year}`, "Akumulasi curah hujan tercatat 0 mm pada semua bulan."];
+    return [
+      `${fullMonth(wettest.key)} paling basah`,
+      `Curah hujan bulan itu mencapai ${format(wettest.rain, 1)} mm, atau ${format(100 * wettest.rain / rainTotal, 1)}% dari total tahun ${year}.`,
+    ];
+  }
+
+  const comparison = month ? annual : [...groupBy(rows, "month")].map(([key, days]) => ({
+    key, rain: totalRain(days) / annual.length,
+  }));
+  const high = comparison.reduce((a, b) => b.rain > a.rain ? b : a);
+  const low = comparison.reduce((a, b) => b.rain < a.rain ? b : a);
+  if (high.rain === low.rain) {
+    return ["Curah hujan setara", `Setiap periode yang dibandingkan mencatat ${format(high.rain, 1)} mm.`];
+  }
+  if (month) {
+    const name = monthName(month);
+    return [
+      `${name} ${high.key} paling basah`,
+      `Di antara ${format(annual.length)} tahun, total ${name} tertinggi mencapai ${format(high.rain, 1)} mm pada ${high.key}, dan terendah ${format(low.rain, 1)} mm pada ${low.key}.`,
+    ];
+  }
+  return [
+    `${monthName(high.key)} paling basah secara rata-rata`,
+    `Dari ${format(annual.length)} tahun data, rata-rata total ${monthName(high.key)} mencapai ${format(high.rain, 1)} mm, sedangkan ${monthName(low.key)} terendah (${format(low.rain, 1)} mm).`,
+  ];
+}
+
+function rainFrequency(rainy, days, threshold) {
+  let title = "Hujan pada kurang dari separuh hari";
+  if (rainy === 0) title = "Tidak ada hari yang mencapai ambang hujan";
+  else if (rainy === days) title = "Semua hari tergolong hari hujan";
+  else if (rainy * 2 === days) title = "Separuh hari tergolong hari hujan";
+  else if (rainy * 2 > days) title = "Hujan pada lebih dari separuh hari";
+  return [title, `${format(rainy)} dari ${format(days)} hari (${format(100 * rainy / days, 1)}%) mencatat curah hujan minimal ${axisFormat.format(threshold)} mm.`];
+}
+
+function temperatureInsight(rows, rainyRows, threshold, coefficient) {
+  if (rainyRows.length && rainyRows.length < rows.length) {
+    const rainyMean = meanTemperature(rainyRows);
+    const belowMean = meanTemperature(rows.filter((row) => row.rain < threshold));
+    let title = "Rata-rata suhu kedua kelompok berdekatan";
+    if (Math.abs(rainyMean - belowMean) >= 0.1) {
+      title = rainyMean < belowMean ? "Hari hujan rata-rata lebih sejuk" : "Hari hujan rata-rata lebih hangat";
+    }
+    return [title, `Suhu rata-rata hari hujan ${format(rainyMean, 1)} °C, dibanding ${format(belowMean, 1)} °C pada hari di bawah ambang ${axisFormat.format(threshold)} mm.`];
+  }
+  if (coefficient === null) {
+    return ["Hubungan suhu dan hujan belum terlihat", "Suhu atau curah hujan tidak bervariasi pada periode ini, sehingga korelasi harian tidak dapat dihitung."];
+  }
+  let title = "Korelasi suhu dan hujan mendekati nol";
+  if (Math.abs(coefficient) >= 0.1) {
+    title = coefficient < 0 ? "Hari yang lebih hangat cenderung lebih kering" : "Hari yang lebih hangat cenderung lebih basah";
+  }
+  return [title, `Korelasi suhu dan curah hujan sebesar ${format(coefficient, 2)} dari ${format(rows.length)} pasangan data harian.`];
+}
+
+function setInsight(id, [title, description]) {
+  byId(`insight-${id}-title`).textContent = title;
+  byId(`insight-${id}-text`).textContent = description;
 }
 
 function animateNumber(id, target, suffix, digits) {
@@ -180,8 +255,10 @@ function updateDashboard(daily, threshold, charts) {
   const month = byId("month").value;
   const rowsForMonth = daily.filter((row) => !month || row.month === month);
   const rows = rowsForMonth.filter((row) => !year || row.year === year);
-  const monthText = month ? monthNames[Number(month) - 1] : "Semua bulan";
-  const rainy = rows.filter((row) => row.rain >= threshold).length;
+  const monthText = month ? monthName(month) : "Semua bulan";
+  const rainTotal = totalRain(rows);
+  const rainyRows = rows.filter((row) => row.rain >= threshold);
+  const rainy = rainyRows.length;
   const percent = 100 * rainy / rows.length;
   const months = [...groupBy(rows, "yearMonth")].map(([key, records]) => ({
     key, temp: meanTemperature(records), rain: totalRain(records),
@@ -200,7 +277,7 @@ function updateDashboard(daily, threshold, charts) {
   byId("selection-status").textContent = `${monthText} · ${year || "2021–2025"} · ${format(rows.length)} hari`;
   byId("reset").disabled = !year && !month;
   animateNumber("kpi-temp", meanTemperature(rows), " °C", 1);
-  animateNumber("kpi-rain", totalRain(rows), " mm", 1);
+  animateNumber("kpi-rain", rainTotal, " mm", 1);
   animateNumber("kpi-rainy", percent, "%", 1);
   animateNumber("kpi-days", rows.length, "", 0);
   byId("kpi-rainy-note").textContent = `${format(rainy)} hari dengan ≥ ${format(threshold)} mm`;
@@ -221,6 +298,10 @@ function updateDashboard(daily, threshold, charts) {
     : `${format(rows.length)} pasangan harian dengan korelasi Pearson ${format(coefficient, 2)}.`;
   byId("yearly-description").textContent = `${month ? `Total ${monthText} tiap tahun` : "Total 12 bulan tiap tahun"}${year ? ` · ${year} disorot` : ""}`;
   byId("yearly-rain-summary").textContent = `Curah hujan tertinggi pada ${wettestYear.key}, sebesar ${format(wettestYear.rain, 1)} mm.`;
+  setInsight("pattern", rainPattern({ year, month, rows, annual, wettest, rainTotal }));
+  setInsight("frequency", rainFrequency(rainy, rows.length, threshold));
+  setInsight("temperature", temperatureInsight(rows, rainyRows, threshold, coefficient));
+  byId("insight").hidden = false;
   updateTable(months);
 
   if (!charts) return;
@@ -281,6 +362,7 @@ async function init() {
     render();
   });
   render();
+  if (window.location.hash === "#insight") byId("insight").scrollIntoView({ behavior: "instant" });
 }
 
 init().catch((error) => {
