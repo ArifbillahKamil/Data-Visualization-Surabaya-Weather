@@ -10,7 +10,11 @@ const shortMonth = (key) => `${monthNames[Number(key.slice(5, 7)) - 1].slice(0, 
 const fullMonth = (key) => `${monthNames[Number(key.slice(5, 7)) - 1]} ${key.slice(0, 4)}`;
 const fullDate = (key) => `${Number(key.slice(8, 10))} ${fullMonth(key)}`;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const color = { green: "#167759", pale: "#d8e8e1", amber: "#ad5a15", blue: "#246890", grid: "#e6ede9", text: "#475d55" };
+const color = {
+  blue: "#5874c5", deepBlue: "#344b9c", paleBlue: "#becbf0",
+  purple: "#7460b4", palePurple: "#ded9f0", amber: "#a55f32",
+  grid: "#e1e5ee", text: "#526078",
+};
 const pendingAnimations = new Map();
 
 function totalRain(rows) {
@@ -77,7 +81,7 @@ function baseOptions() {
     animation: reduceMotion.matches ? false : { duration: 430, easing: "easeOutQuart" },
     plugins: {
       legend: { display: false },
-      tooltip: { backgroundColor: "#17362e", padding: 10, displayColors: false },
+      tooltip: { backgroundColor: "#252d49", padding: 10, displayColors: false },
     },
   };
 }
@@ -107,6 +111,11 @@ function createCharts(Chart) {
   const month = cartesian("mm");
   month.scales.y.beginAtZero = true;
   month.plugins.tooltip.callbacks.title = temp.plugins.tooltip.callbacks.title;
+  for (const options of [temp, month]) {
+    options.scales.x.beforeBuildTicks = (scale) => {
+      scale.options.ticks.maxTicksLimit = Math.max(3, Math.min(9, Math.floor(scale.width / 52)));
+    };
+  }
   const year = cartesian("mm");
   year.scales.y.beginAtZero = true;
 
@@ -130,16 +139,16 @@ function createCharts(Chart) {
     label: ({ parsed }) => `${format(parsed.x, 1)} °C · ${format(parsed.y, 1)} mm`,
   };
 
-  const bars = { backgroundColor: color.green, borderRadius: 3, maxBarThickness: 57 };
+  const bars = { backgroundColor: color.blue, hoverBackgroundColor: color.deepBlue, borderRadius: 6, maxBarThickness: 46 };
   return {
     temperature: make("temperature", "line", temp, {
-      borderColor: color.amber, backgroundColor: "rgba(202, 126, 52, .14)",
+      borderColor: color.amber, backgroundColor: "rgba(194, 125, 81, .11)",
       borderWidth: 2, pointRadius: 1.8, pointHoverRadius: 5, pointBackgroundColor: color.amber,
       fill: "start", tension: 0,
     }),
     monthly: make("monthly-rain", "bar", month, bars),
-    share: make("rainy-share", "doughnut", share, { backgroundColor: [color.green, color.pale], borderWidth: 0, hoverOffset: 5 }),
-    relationship: make("relationship", "scatter", relationship, { backgroundColor: "rgba(36, 104, 144, .33)", pointRadius: 2.5, pointHoverRadius: 5, pointHitRadius: 5 }),
+    share: make("rainy-share", "doughnut", share, { backgroundColor: [color.purple, color.palePurple], borderWidth: 0, borderRadius: 3, hoverOffset: 5 }),
+    relationship: make("relationship", "scatter", relationship, { backgroundColor: "rgba(62, 89, 164, .36)", pointRadius: 2.5, pointHoverRadius: 5, pointHitRadius: 5 }),
     yearly: make("yearly-rain", "bar", year, bars),
   };
 }
@@ -183,6 +192,9 @@ function updateDashboard(daily, threshold, charts) {
   const coolest = months.reduce((a, b) => b.temp < a.temp ? b : a);
   const warmest = months.reduce((a, b) => b.temp > a.temp ? b : a);
   const wettestYear = annual.reduce((a, b) => b.rain > a.rain ? b : a);
+  const wettestDay = rows.reduce((a, b) => b.rain > a.rain ? b : a);
+  const warmestDay = rows.reduce((a, b) => b.temp > a.temp ? b : a);
+  const zeroRainDays = rows.filter((row) => row.rain === 0).length;
   const coefficient = pearson(rows);
 
   byId("selection-status").textContent = `${monthText} · ${year || "2021–2025"} · ${format(rows.length)} hari`;
@@ -192,6 +204,11 @@ function updateDashboard(daily, threshold, charts) {
   animateNumber("kpi-rainy", percent, "%", 1);
   animateNumber("kpi-days", rows.length, "", 0);
   byId("kpi-rainy-note").textContent = `${format(rainy)} hari dengan ≥ ${format(threshold)} mm`;
+  byId("highlight-wettest").textContent = `${format(wettestDay.rain, 1)} mm`;
+  byId("highlight-wettest-date").textContent = wettestDay.rain > 0 ? fullDate(wettestDay.date) : "Semua hari dalam pilihan";
+  byId("highlight-warmest").textContent = `${format(warmestDay.temp, 1)} °C`;
+  byId("highlight-warmest-date").textContent = fullDate(warmestDay.date);
+  byId("highlight-dry").textContent = `${format(zeroRainDays)} hari`;
   byId("donut-percent").textContent = `${format(percent, 1)}%`;
   byId("correlation").textContent = coefficient === null ? "r tidak terdefinisi" : `r = ${format(coefficient, 2)}`;
   byId("temperature-summary").textContent = months.length === 1
@@ -213,7 +230,7 @@ function updateDashboard(daily, threshold, charts) {
   updateChart(charts.monthly, labels, months.map((item) => item.rain), monthKeys);
   updateChart(charts.share, ["Hari hujan", "Di bawah ambang"], [rainy, rows.length - rainy]);
   updateChart(charts.relationship, [], rows.map((row) => ({ x: row.temp, y: row.rain, date: row.date })));
-  charts.yearly.data.datasets[0].backgroundColor = annual.map((item) => !year || item.key === year ? color.green : color.pale);
+  charts.yearly.data.datasets[0].backgroundColor = annual.map((item) => item.key === (year || wettestYear.key) ? color.deepBlue : color.paleBlue);
   updateChart(charts.yearly, annual.map((item) => item.key), annual.map((item) => item.rain));
 }
 

@@ -16,6 +16,8 @@ Dashboard satu halaman untuk mengeksplorasi pola suhu dan curah hujan Kota Surab
 
 Filter tahun dan bulan memperbarui KPI, grafik dan tabel angka. Tooltip menampilkan nilai grafik. Grafik memakai animasi Chart.js dan kartu KPI memakai count-up, dengan dukungan preferensi pengurangan gerakan dari perangkat. Tata letak menyesuaikan layar ponsel dan desktop.
 
+Referensi tampilan: [Snow Dashboard UI Kit dari ByeWind](https://www.figma.com/community/file/1210542873091115123).
+
 ## Sumber Data
 
 - [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api), data berlisensi [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

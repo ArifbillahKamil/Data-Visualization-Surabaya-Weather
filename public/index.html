@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Eksplorasi interaktif suhu dan curah hujan Kota Surabaya pada 2021–2025 dari data historis Open-Meteo.">
-  <meta name="theme-color" content="#133c34">
+  <meta name="theme-color" content="#fdfdfe">
   <title>Cuaca Surabaya 2021–2025 | Dashboard Interaktif</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.js"></script>
@@ -14,92 +14,116 @@
   <a class="skip-link" href="#utama">Lewati ke konten</a>
   <aside class="sidebar">
     <a class="brand" href="#utama">
-      <span class="brand-mark" aria-hidden="true">☀</span>
-      <span>Cuaca Surabaya<small>2021–2025</small></span>
+      <span class="brand-mark" aria-hidden="true">☁</span>
+      <span>Cuaca Surabaya<small>Data historis</small></span>
     </a>
     <nav aria-label="Navigasi dashboard">
       <a href="#ringkasan"><span aria-hidden="true">◫</span> Ringkasan</a>
       <a href="#visualisasi"><span aria-hidden="true">↗</span> Visualisasi</a>
       <a href="#metodologi"><span aria-hidden="true">◎</span> Metodologi</a>
     </nav>
-    <a class="sidebar-source" href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noopener">Open-Meteo <span aria-hidden="true">↗</span></a>
+    <a class="sidebar-source" href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noopener"><span class="source-dot" aria-hidden="true"></span> Open-Meteo <span class="external" aria-hidden="true">↗</span></a>
   </aside>
-  <main id="utama" class="main">
-    <header class="hero" id="ringkasan">
-      <div class="hero-content">
-        <p class="eyebrow"><span aria-hidden="true"></span> Jawa Timur, Indonesia</p>
-        <h1>Pola Cuaca di Surabaya</h1>
-        <p>Analisis interaktif suhu dan curah hujan harian dari Januari 2021 hingga Desember 2025.</p>
-      </div>
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="hero-coordinates"><span aria-hidden="true">⊕</span> 7,28° LS &nbsp; 112,79° BT</div>
+  <div class="workspace">
+    <header class="topbar">
+      <p class="breadcrumb"><span>Surabaya</span><span aria-hidden="true">/</span><strong>Dashboard cuaca</strong></p>
+      <a class="download" href="data/weather.json" download="cuaca-surabaya-2021-2025.json"><span aria-hidden="true">↓</span> Unduh data<span class="download-detail"> harian</span></a>
     </header>
+    <div class="workspace-grid">
+      <main id="utama" class="main">
+        <header class="page-heading" id="ringkasan">
+          <h1>Pola cuaca di Surabaya</h1>
+          <p>Suhu dan curah hujan historis · Januari 2021–Desember 2025</p>
+        </header>
 
-    <section class="filterbar" aria-label="Filter periode">
-      <div>
-        <h2>Ringkasan periode</h2>
-        <p id="selection-status" role="status">Memuat data Open-Meteo…</p>
-      </div>
-      <form id="filters" class="filters">
-        <label>Tahun<select id="year" name="tahun" disabled><option value="">Semua tahun</option></select></label>
-        <label>Bulan<select id="month" name="bulan" disabled><option value="">Semua bulan</option></select></label>
-        <button type="reset" id="reset" disabled><span aria-hidden="true">↻</span> Reset</button>
-      </form>
-    </section>
-    <p id="load-error" class="error" role="alert" hidden></p>
-    <noscript><p class="error">Aktifkan JavaScript untuk memuat data dan grafik.</p></noscript>
+        <section class="filterbar" aria-label="Filter periode">
+          <div>
+            <h2>Ringkasan periode</h2>
+            <p id="selection-status" role="status">Memuat data Open-Meteo…</p>
+          </div>
+          <form id="filters" class="filters">
+            <label>Tahun<select id="year" name="tahun" disabled><option value="">Semua tahun</option></select></label>
+            <label>Bulan<select id="month" name="bulan" disabled><option value="">Semua bulan</option></select></label>
+            <button type="reset" id="reset" disabled><span aria-hidden="true">↻</span> Reset</button>
+          </form>
+        </section>
+        <p id="load-error" class="error" role="alert" hidden></p>
+        <noscript><p class="error">Aktifkan JavaScript untuk memuat data dan grafik.</p></noscript>
 
-    <section class="kpis" aria-label="Indikator utama">
-      <article class="kpi"><span class="metric-icon amber" aria-hidden="true">☀</span><h3>Suhu rata-rata</h3><p class="metric-value" id="kpi-temp">—</p><p>Rerata suhu 2 m</p></article>
-      <article class="kpi"><span class="metric-icon mint" aria-hidden="true">☂</span><h3>Total curah hujan</h3><p class="metric-value" id="kpi-rain">—</p><p>Akumulasi periode</p></article>
-      <article class="kpi"><span class="metric-icon sky" aria-hidden="true">◉</span><h3>Proporsi hari hujan</h3><p class="metric-value" id="kpi-rainy">—</p><p id="kpi-rainy-note">Dari hari dalam pilihan</p></article>
-      <article class="kpi"><span class="metric-icon lilac" aria-hidden="true">▦</span><h3>Hari tercakup</h3><p class="metric-value" id="kpi-days">—</p><p>Jumlah catatan harian</p></article>
-    </section>
+        <div class="overview-grid">
+          <section class="kpis" aria-label="Indikator utama">
+            <article class="kpi kpi-temp"><span class="metric-icon amber" aria-hidden="true">☀</span><h3>Suhu rata-rata</h3><p class="metric-value" id="kpi-temp">—</p><p>Rerata suhu 2 m</p></article>
+            <article class="kpi kpi-rain"><span class="metric-icon sky" aria-hidden="true">☂</span><h3>Total curah hujan</h3><p class="metric-value" id="kpi-rain">—</p><p>Akumulasi periode</p></article>
+            <article class="kpi kpi-share"><span class="metric-icon lilac" aria-hidden="true">◉</span><h3>Proporsi hari hujan</h3><p class="metric-value" id="kpi-rainy">—</p><p id="kpi-rainy-note">Dari hari dalam pilihan</p></article>
+            <article class="kpi kpi-days"><span class="metric-icon mint" aria-hidden="true">▦</span><h3>Hari tercakup</h3><p class="metric-value" id="kpi-days">—</p><p>Jumlah catatan harian</p></article>
+          </section>
+          <article class="chart-card" id="card-yearly-rain">
+            <div class="chart-heading"><div><h2>Curah hujan antartahun</h2><p id="yearly-description">Total 12 bulan untuk tiap tahun</p></div><span class="chart-unit sky">mm</span></div>
+            <div class="plot"><canvas id="yearly-rain" role="img" aria-labelledby="yearly-rain-summary"></canvas></div>
+            <p id="yearly-rain-summary" class="chart-summary"></p>
+          </article>
+        </div>
 
-    <section id="visualisasi" class="visualizations" aria-labelledby="visualization-title">
-      <div class="section-heading"><h2 id="visualization-title">Visualisasi cuaca</h2><a class="download" href="data/weather.json" download="cuaca-surabaya-2021-2025.json">Unduh data harian <span aria-hidden="true">↓</span></a></div>
-      <div class="chart-grid">
-        <article class="chart-card" id="card-temperature">
-          <div class="chart-heading"><div><h3>Tren suhu bulanan</h3><p>Rerata suhu harian tiap bulan</p></div><span class="chart-unit amber">°C</span></div>
-          <div class="plot"><canvas id="temperature" role="img" aria-labelledby="temperature-summary"></canvas></div>
-          <p id="temperature-summary" class="chart-summary"></p>
-        </article>
-        <article class="chart-card" id="card-monthly-rain">
-          <div class="chart-heading"><div><h3>Curah hujan bulanan</h3><p>Akumulasi curah hujan tiap bulan</p></div><span class="chart-unit mint">mm</span></div>
-          <div class="plot"><canvas id="monthly-rain" role="img" aria-labelledby="monthly-rain-summary"></canvas></div>
-          <p id="monthly-rain-summary" class="chart-summary"></p>
-        </article>
-        <article class="chart-card" id="card-rainy-share">
-          <div class="chart-heading"><div><h3>Proporsi hari hujan</h3><p>Hari hujan memiliki curah hujan ≥ 1 mm</p></div><span class="chart-unit mint">%</span></div>
-          <div class="plot doughnut"><canvas id="rainy-share" role="img" aria-labelledby="rainy-summary"></canvas><div class="doughnut-center" aria-hidden="true"><strong id="donut-percent"></strong><span>hari hujan</span></div></div>
-          <p id="rainy-summary" class="chart-summary"></p>
-        </article>
-        <article class="chart-card" id="card-relationship">
-          <div class="chart-heading"><div><h3>Suhu dan curah hujan</h3><p>Satu titik mewakili satu hari</p></div><span class="chart-unit sky" id="correlation">r</span></div>
-          <div class="plot"><canvas id="relationship" role="img" aria-labelledby="relationship-summary"></canvas></div>
-          <p id="relationship-summary" class="chart-summary"></p>
-        </article>
-        <article class="chart-card wide" id="card-yearly-rain">
-          <div class="chart-heading"><div><h3>Perbandingan curah hujan antartahun</h3><p id="yearly-description">Total 12 bulan untuk tiap tahun</p></div><span class="chart-unit mint">mm</span></div>
-          <div class="plot"><canvas id="yearly-rain" role="img" aria-labelledby="yearly-rain-summary"></canvas></div>
-          <p id="yearly-rain-summary" class="chart-summary"></p>
-        </article>
-      </div>
-      <details class="data-details">
-        <summary>Lihat angka bulanan</summary>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="Tabel ringkasan bulanan"><table>
-          <caption class="sr-only">Ringkasan bulanan sesuai filter</caption>
-          <thead><tr><th scope="col">Periode</th><th scope="col">Suhu (°C)</th><th scope="col">Curah hujan (mm)</th><th scope="col">Hari hujan</th><th scope="col">Hari tercakup</th></tr></thead>
-          <tbody id="monthly-table"></tbody>
-        </table></div>
-      </details>
-    </section>
+        <section id="visualisasi" class="visualizations" aria-labelledby="visualization-title">
+          <div class="section-heading"><h2 id="visualization-title">Visualisasi cuaca</h2></div>
+          <div class="chart-grid">
+            <article class="chart-card" id="card-temperature">
+              <div class="chart-heading"><div><h3>Tren suhu bulanan</h3><p>Rerata suhu harian tiap bulan</p></div><span class="chart-unit amber">°C</span></div>
+              <div class="plot"><canvas id="temperature" role="img" aria-labelledby="temperature-summary"></canvas></div>
+              <p id="temperature-summary" class="chart-summary"></p>
+            </article>
+            <article class="chart-card" id="card-rainy-share">
+              <div class="chart-heading"><div><h3>Proporsi hari hujan</h3><p>Hari hujan memiliki curah hujan ≥ 1 mm</p></div><span class="chart-unit lilac">%</span></div>
+              <div class="plot doughnut"><canvas id="rainy-share" role="img" aria-labelledby="rainy-summary"></canvas><div class="doughnut-center" aria-hidden="true"><strong id="donut-percent"></strong><span>hari hujan</span></div></div>
+              <p id="rainy-summary" class="chart-summary"></p>
+            </article>
+            <article class="chart-card" id="card-monthly-rain">
+              <div class="chart-heading"><div><h3>Curah hujan bulanan</h3><p>Akumulasi curah hujan tiap bulan</p></div><span class="chart-unit sky">mm</span></div>
+              <div class="plot"><canvas id="monthly-rain" role="img" aria-labelledby="monthly-rain-summary"></canvas></div>
+              <p id="monthly-rain-summary" class="chart-summary"></p>
+            </article>
+            <article class="chart-card" id="card-relationship">
+              <div class="chart-heading"><div><h3>Suhu dan curah hujan</h3><p>Satu titik mewakili satu hari</p></div><span class="chart-unit sky" id="correlation">r</span></div>
+              <div class="plot"><canvas id="relationship" role="img" aria-labelledby="relationship-summary"></canvas></div>
+              <p id="relationship-summary" class="chart-summary"></p>
+            </article>
+          </div>
+          <details class="data-details">
+            <summary>Lihat angka bulanan</summary>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Tabel ringkasan bulanan"><table>
+              <caption class="sr-only">Ringkasan bulanan sesuai filter</caption>
+              <thead><tr><th scope="col">Periode</th><th scope="col">Suhu (°C)</th><th scope="col">Curah hujan (mm)</th><th scope="col">Hari hujan</th><th scope="col">Hari tercakup</th></tr></thead>
+              <tbody id="monthly-table"></tbody>
+            </table></div>
+          </details>
+        </section>
 
-    <footer class="methodology" id="metodologi">
-      <h2>Sumber &amp; metodologi</h2>
-      <p>Data historis dari <a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noopener">Open-Meteo Historical Weather API</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Cakupan satu titik representatif di Surabaya dalam waktu setempat (WIB). Model spesifik belum terverifikasi karena parameter permintaan asli tidak tercantum pada CSV.</p>
-      <p>Rerata suhu dihitung dari suhu rata-rata harian pada ketinggian 2 m. Curah hujan dijumlahkan dari variabel <code>precipitation_sum</code>. Ambang hari hujan 1 mm adalah definisi operasional proyek. Nilai <em>r</em> menunjukkan korelasi Pearson untuk pasangan data harian yang terpilih.</p>
-    </footer>
-  </main>
+        <footer class="methodology" id="metodologi">
+          <h2>Sumber &amp; metodologi</h2>
+          <p>Data historis dari <a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noopener">Open-Meteo Historical Weather API</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Cakupan satu titik representatif di Surabaya dalam waktu setempat (WIB). Model spesifik belum terverifikasi karena parameter permintaan asli tidak tercantum pada CSV.</p>
+          <p>Rerata suhu dihitung dari suhu rata-rata harian pada ketinggian 2 m. Curah hujan dijumlahkan dari variabel <code>precipitation_sum</code>. Ambang hari hujan 1 mm adalah definisi operasional proyek. Nilai <em>r</em> menunjukkan korelasi Pearson untuk pasangan data harian yang terpilih.</p>
+        </footer>
+      </main>
+      <aside class="insights" aria-labelledby="insights-title">
+        <section class="insights-block">
+          <h2 id="insights-title">Sorotan periode</h2>
+          <dl class="highlights">
+            <div><dt><span class="highlight-icon sky" aria-hidden="true">☂</span>Hari terbasah</dt><dd id="highlight-wettest">—</dd><dd id="highlight-wettest-date" class="highlight-date"></dd></div>
+            <div><dt><span class="highlight-icon amber" aria-hidden="true">☀</span>Hari terhangat</dt><dd id="highlight-warmest">—</dd><dd id="highlight-warmest-date" class="highlight-date"></dd></div>
+            <div><dt><span class="highlight-icon mint" aria-hidden="true">◒</span>Tanpa curah hujan</dt><dd id="highlight-dry">—</dd><dd class="highlight-date">Akumulasi harian 0 mm</dd></div>
+          </dl>
+        </section>
+        <section class="insights-block dataset">
+          <h2>Cakupan data</h2>
+          <dl class="dataset-facts">
+            <div><dt>Koordinat</dt><dd>7,28° LS · 112,79° BT</dd></div>
+            <div><dt>Zona waktu</dt><dd>WIB (UTC+7)</dd></div>
+            <div><dt>Resolusi grafik</dt><dd>Data harian</dd></div>
+          </dl>
+          <a class="method-link" href="#metodologi">Lihat metodologi <span aria-hidden="true">↗</span></a>
+        </section>
+      </aside>
+    </div>
+  </div>
 </body>
 </html>
