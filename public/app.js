@@ -5,6 +5,7 @@ const numberFormatters = [0, 1, 2].map((digits) => new Intl.NumberFormat("id-ID"
   maximumFractionDigits: digits,
 }));
 const format = (value, digits = 0) => numberFormatters[digits].format(value);
+const axisFormat = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 2 });
 const shortMonth = (key) => `${monthNames[Number(key.slice(5, 7)) - 1].slice(0, 3)} '${key.slice(2, 4)}`;
 const fullMonth = (key) => `${monthNames[Number(key.slice(5, 7)) - 1]} ${key.slice(0, 4)}`;
 const fullDate = (key) => `${Number(key.slice(8, 10))} ${fullMonth(key)}`;
@@ -86,7 +87,7 @@ function cartesian(unit) {
   options.interaction = { mode: "index", intersect: false };
   options.scales = {
     x: { grid: { display: false }, ticks: { color: color.text, maxRotation: 0, maxTicksLimit: 9 } },
-    y: { grid: { color: color.grid }, border: { display: false }, ticks: { color: color.text, maxTicksLimit: 6, callback: (value) => `${format(value)} ${unit}` } },
+    y: { grid: { color: color.grid }, border: { display: false }, ticks: { color: color.text, maxTicksLimit: 6, callback: (value) => `${axisFormat.format(value)} ${unit}` } },
   };
   options.plugins.tooltip.callbacks = { label: ({ parsed }) => `${format(parsed.y, 1)} ${unit}` };
   return options;

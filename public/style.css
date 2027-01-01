@@ -28,7 +28,10 @@ a { color: var(--green); text-underline-offset: 3px; }
 .brand small { display: block; font-size: .74rem; color: var(--muted); margin-top: 4px; font-weight: 500; }
 nav { display: grid; gap: 5px; }
 nav a { display: flex; gap: 11px; align-items: center; padding: 9px 12px; border-radius: 9px; font-size: .9rem; font-weight: 600; color: var(--muted); text-decoration: none; }
-nav a:first-child, nav a:hover { color: var(--green); background: #e9f4ee; }
+nav a:hover,
+body:not(:has(#visualisasi:target, #metodologi:target)) nav a[href="#ringkasan"],
+body:has(#visualisasi:target) nav a[href="#visualisasi"],
+body:has(#metodologi:target) nav a[href="#metodologi"] { color: var(--green); background: #e9f4ee; }
 nav a span { font-size: 1.1rem; width: 19px; text-align: center; }
 .sidebar-source { display: flex; justify-content: space-between; margin-top: auto; padding: 15px 10px 3px; border-top: 1px solid var(--line); font-size: .84rem; text-decoration: none; }
 .main { margin-left: 220px; padding: 28px clamp(22px, 3vw, 48px) 36px; max-width: 1640px; }

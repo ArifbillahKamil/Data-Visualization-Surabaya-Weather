@@ -1,0 +1,2 @@
+*.pdf binary
+data/open-meteo-7.28S112.79E10m.csv text eol=lf

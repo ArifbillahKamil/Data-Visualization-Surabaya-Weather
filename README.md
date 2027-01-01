@@ -44,6 +44,11 @@ python scripts/eda.py
 - `data/analysis/` menyimpan ringkasan per bulan, per tahun, per bulan kalender dan statistik keseluruhan. [Notebook EDA](docs/eda.ipynb) menjelaskan metode, temuan dan batas interpretasi.
 - `public/data/weather.json` memuat tanggal, suhu dan curah hujan harian yang dipakai dashboard.
 
+## Dokumen Proyek
+
+- [Laporan PDF](docs/laporan-cuaca-surabaya.pdf) — 6 halaman.
+- [Slide presentasi PDF](docs/slide-cuaca-surabaya.pdf) — 7 slide.
+
 ## Teknologi dan Deployment
 
 HTML, CSS, JavaScript, Chart.js 4.4.9, Python untuk preprocessing dan EDA, serta target deployment statis Vercel.
