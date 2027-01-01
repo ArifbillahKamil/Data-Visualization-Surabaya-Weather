@@ -58,5 +58,8 @@ Impor repositori GitHub di Vercel dan pilih preset **Other**. Root proyek tetap 
 ## Anggota
 
 Muhammad Arifbillah Kamil (1203230028)
+
 M Iqbal Ilham Prabowo (1203230088)
+
 Jehova Putra Yan Nehru (1203230107)
+
