@@ -2,7 +2,7 @@
 
 Dashboard satu halaman untuk mengeksplorasi pola suhu dan curah hujan Kota Surabaya menggunakan data historis Open-Meteo.
 
-**Demo Vercel** — URL produksi belum tersedia. [Repositori GitHub](https://github.com/ArifbillahKamil/Data-Visualization-Surabaya-Weather)
+**Demo Vercel** — [Buka dashboard publik](https://data-visualization-surabaya-weather.vercel.app/#ringkasan). [Repositori GitHub](https://github.com/ArifbillahKamil/Data-Visualization-Surabaya-Weather)
 
 ## Isi Dashboard
 
@@ -51,9 +51,9 @@ python scripts/eda.py
 
 ## Teknologi dan Deployment
 
-HTML, CSS, JavaScript, Chart.js 4.4.9, Python untuk preprocessing dan EDA, serta target deployment statis Vercel.
+HTML, CSS, JavaScript, Chart.js 4.4.9, Python untuk preprocessing dan EDA, serta hosting statis di Vercel.
 
-Impor repositori GitHub di Vercel dan pilih preset **Other**. Root proyek tetap di root repositori. Konfigurasi `vercel.json` menyajikan folder `public` tanpa perintah build. Setelah deploy produksi, buka URL dalam jendela privat, uji filter dan grafik, lalu cantumkan URL aktif di README dan laporan. [Dokumentasi build Vercel](https://vercel.com/docs/builds/configure-a-build)
+Untuk deployment ulang, impor repositori GitHub di Vercel dan pilih preset **Other**. Root proyek tetap di root repositori. Konfigurasi `vercel.json` menyajikan folder `public` tanpa perintah build. [Dokumentasi build Vercel](https://vercel.com/docs/builds/configure-a-build)
 
 ## Anggota
 
